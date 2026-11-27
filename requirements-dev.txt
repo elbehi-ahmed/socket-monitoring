@@ -1,0 +1,7 @@
+# The project itself has NO dependency (standard library only).
+# These packages are only used for development:
+pytest>=7            # alternative test runner (the tests are written with unittest)
+ruff>=0.5            # lint + format
+pillow>=10.1         # tools/make_demo.py: renders the video frames
+imageio-ffmpeg>=0.4  # tools/make_demo.py: ffmpeg binary for the encoding
+# Optional on the agent side: psutil (otherwise native measurements via /proc or the Win32 API)

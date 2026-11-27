@@ -1,0 +1,1496 @@
+{
+ "duration": 56.007,
+ "tests": {
+  "ok": true,
+  "count": 68,
+  "seconds": 9.731
+ },
+ "python": "3.14.0",
+ "platform": "win32",
+ "dashboard": "dashboard.png",
+ "events": [
+  {
+   "t": 0.0,
+   "kind": "caption",
+   "text": "Starting the collector: TCP + UDP on port 5555, dashboard on 8080, T = 5 s"
+  },
+  {
+   "t": 0.0,
+   "kind": "line",
+   "pane": "server",
+   "text": "$ python server.py -t 5 --udp --web-port 8080 --csv stats.csv"
+  },
+  {
+   "t": 1.597,
+   "kind": "status",
+   "pane": "server",
+   "status": "running"
+  },
+  {
+   "t": 1.767,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] Monitoring server 2.0.0 listening on TCP 0.0.0.0:5555"
+  },
+  {
+   "t": 1.768,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] UDP mode enabled on 0.0.0.0:5555"
+  },
+  {
+   "t": 1.768,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] Web dashboard: http://127.0.0.1:8080/"
+  },
+  {
+   "t": 1.768,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] T=5s | inactivity=15s | timestamp tolerance=±12s | rate=5 msg/10s | ban=60s after 3 strikes | connections/IP=1"
+  },
+  {
+   "t": 1.768,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] CSV export enabled: stats.csv"
+  },
+  {
+   "t": 1.768,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:02] [SERVER] Ready. Press Ctrl+C to stop."
+  },
+  {
+   "t": 2.501,
+   "kind": "caption",
+   "text": "Several agents connect at once, one IP per machine, over TCP and UDP"
+  },
+  {
+   "t": 2.501,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "$ python client.py -i agent1 -n PC-LAB-1 -t 3 --source-ip 127.0.0.11"
+  },
+  {
+   "t": 4.237,
+   "kind": "status",
+   "pane": "agent1",
+   "status": "running"
+  },
+  {
+   "t": 4.389,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:05] [AGENT] Agent 'agent1' on 'PC-LAB-1' | metrics: psutil"
+  },
+  {
+   "t": 4.389,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:05] [AGENT] Server 127.0.0.1:5555 over TCP | interval T=3s"
+  },
+  {
+   "t": 4.39,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:05] [AGENT] TCP session opened from 127.0.0.11:62362"
+  },
+  {
+   "t": 4.391,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:05] [SERVER] New connection: TCP 127.0.0.11:62362"
+  },
+  {
+   "t": 4.391,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:05] [SERVER] HELLO agent1 @ PC-LAB-1 from TCP 127.0.0.11:62362"
+  },
+  {
+   "t": 4.391,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:05] [AGENT] HELLO accepted."
+  },
+  {
+   "t": 4.392,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:05] [AGENT] REPORT cpu=  0.00% ram= 12034.36 MB -> OK"
+  },
+  {
+   "t": 4.5,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "$ python client.py -i agent2 -n PC-LAB-2 -t 3 --source-ip 127.0.0.12 --simulate"
+  },
+  {
+   "t": 6.476,
+   "kind": "status",
+   "pane": "agent2",
+   "status": "running"
+  },
+  {
+   "t": 6.5,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "$ python client.py -i sensor3 -n IOT-GW -t 3 --udp --source-ip 127.0.0.13 --simulate --count 11"
+  },
+  {
+   "t": 6.626,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:07] [AGENT] Agent 'agent2' on 'PC-LAB-2' | metrics: simulated"
+  },
+  {
+   "t": 6.626,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:07] [AGENT] Server 127.0.0.1:5555 over TCP | interval T=3s"
+  },
+  {
+   "t": 6.628,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:07] [AGENT] TCP session opened from 127.0.0.12:62364"
+  },
+  {
+   "t": 6.632,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:07] [SERVER] New connection: TCP 127.0.0.12:62364"
+  },
+  {
+   "t": 6.633,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:07] [SERVER] HELLO agent2 @ PC-LAB-2 from TCP 127.0.0.12:62364"
+  },
+  {
+   "t": 6.633,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:07] [AGENT] HELLO accepted."
+  },
+  {
+   "t": 6.633,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:07] [AGENT] REPORT cpu= 60.17% ram=  5894.46 MB -> OK"
+  },
+  {
+   "t": 7.404,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:08] [AGENT] REPORT cpu= 33.50% ram= 11995.18 MB -> OK"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER] ========================================================================"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER]  GLOBAL STATISTICS   active agents: 2   avg CPU:  46.84%  avg RAM:   8944.82 MB"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER]  agent1       PC-LAB-1     TCP     33.50   11995.18       2     0s"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER]  agent2       PC-LAB-2     TCP     60.17    5894.46       1     1s"
+  },
+  {
+   "t": 7.786,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:08] [SERVER] ========================================================================"
+  },
+  {
+   "t": 8.814,
+   "kind": "status",
+   "pane": "agent3",
+   "status": "running"
+  },
+  {
+   "t": 8.925,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:10] [AGENT] Agent 'sensor3' on 'IOT-GW' | metrics: simulated"
+  },
+  {
+   "t": 8.925,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:10] [AGENT] Server 127.0.0.1:5555 over UDP | interval T=3s"
+  },
+  {
+   "t": 8.926,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:10] [AGENT] UDP session opened from 127.0.0.13:65466"
+  },
+  {
+   "t": 8.926,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:10] [SERVER] New UDP peer: UDP 127.0.0.13:65466"
+  },
+  {
+   "t": 8.926,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:10] [SERVER] HELLO sensor3 @ IOT-GW from UDP 127.0.0.13:65466"
+  },
+  {
+   "t": 8.927,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:10] [AGENT] HELLO accepted."
+  },
+  {
+   "t": 8.927,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:10] [AGENT] REPORT cpu= 24.84% ram=  1758.54 MB -> OK"
+  },
+  {
+   "t": 9.645,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:10] [AGENT] REPORT cpu= 65.18% ram=  5726.21 MB -> OK"
+  },
+  {
+   "t": 10.413,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:11] [AGENT] REPORT cpu= 36.70% ram= 11794.45 MB -> OK"
+  },
+  {
+   "t": 10.601,
+   "kind": "caption",
+   "text": "Every T seconds: active agents, average CPU and average RAM"
+  },
+  {
+   "t": 11.81,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER] ========================================================================"
+  },
+  {
+   "t": 11.81,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER]  GLOBAL STATISTICS   active agents: 3   avg CPU:  42.24%  avg RAM:   6426.40 MB"
+  },
+  {
+   "t": 11.811,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 11.811,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 11.812,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER]  agent1       PC-LAB-1     TCP     36.70   11794.45       3     1s"
+  },
+  {
+   "t": 11.812,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER]  agent2       PC-LAB-2     TCP     65.18    5726.21       2     2s"
+  },
+  {
+   "t": 11.812,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER]  sensor3      IOT-GW       UDP     24.84    1758.54       1     3s"
+  },
+  {
+   "t": 11.813,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:12] [SERVER] ========================================================================"
+  },
+  {
+   "t": 11.937,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:13] [AGENT] REPORT cpu= 19.25% ram=  1732.94 MB -> OK"
+  },
+  {
+   "t": 12.654,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:13] [AGENT] REPORT cpu= 62.69% ram=  5636.03 MB -> OK"
+  },
+  {
+   "t": 13.419,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:14] [AGENT] REPORT cpu= 29.50% ram= 11760.54 MB -> OK"
+  },
+  {
+   "t": 14.951,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:16] [AGENT] REPORT cpu= 25.93% ram=  1783.84 MB -> OK"
+  },
+  {
+   "t": 15.5,
+   "kind": "caption",
+   "text": "Malformed messages: explicit ERROR + strike, IP banned on the 3rd strike"
+  },
+  {
+   "t": 15.5,
+   "kind": "line",
+   "pane": "attack",
+   "text": "$ python tools/attack_sim.py malformed --source-ip 127.0.0.66"
+  },
+  {
+   "t": 15.664,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:16] [AGENT] REPORT cpu= 56.25% ram=  5534.77 MB -> OK"
+  },
+  {
+   "t": 16.426,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:17] [AGENT] REPORT cpu= 28.20% ram= 11760.91 MB -> OK"
+  },
+  {
+   "t": 17.075,
+   "kind": "status",
+   "pane": "attack",
+   "status": "running"
+  },
+  {
+   "t": 17.149,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:18] [ATTACK] > HELLO"
+  },
+  {
+   "t": 17.15,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] New connection: TCP 127.0.0.66:62371"
+  },
+  {
+   "t": 17.15,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] ERROR for TCP 127.0.0.66:62371 (unregistered): invalid format, expected: HELLO <agent_id> <hostname> [strike 1/3]"
+  },
+  {
+   "t": 17.151,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:18] [ATTACK] < ERROR invalid format, expected: HELLO <agent_id> <hostname>"
+  },
+  {
+   "t": 17.151,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] Connection TCP 127.0.0.66:62371 closed after error."
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] ========================================================================"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER]  GLOBAL STATISTICS   active agents: 3   avg CPU:  36.79%  avg RAM:   6359.84 MB"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER]  agent1       PC-LAB-1     TCP     28.20   11760.91       5     1s"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER]  agent2       PC-LAB-2     TCP     56.25    5534.77       4     2s"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER]  sensor3      IOT-GW       UDP     25.93    1783.84       3     3s"
+  },
+  {
+   "t": 17.838,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:18] [SERVER] ========================================================================"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] New connection: TCP 127.0.0.66:62372"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] HELLO bot-2 @ attacker from TCP 127.0.0.66:62372"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:19] [ATTACK] > REPORT bot-2 not-a-timestamp 10 10"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] ERROR for TCP 127.0.0.66:62372 (bot-2): timestamp must be an integer (Unix epoch) [strike 2/3]"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] Agent removed: bot-2"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:19] [ATTACK] < ERROR timestamp must be an integer (Unix epoch)"
+  },
+  {
+   "t": 17.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] Connection TCP 127.0.0.66:62372 closed after error."
+  },
+  {
+   "t": 17.963,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:19] [AGENT] REPORT cpu= 32.15% ram=  1813.71 MB -> OK"
+  },
+  {
+   "t": 18.562,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] New connection: TCP 127.0.0.66:62373"
+  },
+  {
+   "t": 18.573,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] HELLO bot-3 @ attacker from TCP 127.0.0.66:62373"
+  },
+  {
+   "t": 18.574,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:19] [ATTACK] > REPORT bot-3 1795783399 150 2048"
+  },
+  {
+   "t": 18.574,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] ERROR for TCP 127.0.0.66:62373 (bot-3): cpu_pct must be between 0 and 100 [strike 3/3]"
+  },
+  {
+   "t": 18.575,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] [SECURITY] IP 127.0.0.66 banned for 60s."
+  },
+  {
+   "t": 18.575,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] Agent removed: bot-3"
+  },
+  {
+   "t": 18.575,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:19] [ATTACK] < ERROR cpu_pct must be between 0 and 100"
+  },
+  {
+   "t": 18.576,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:19] [SERVER] Connection TCP 127.0.0.66:62373 closed after error."
+  },
+  {
+   "t": 18.681,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:19] [AGENT] REPORT cpu= 53.17% ram=  5500.36 MB -> OK"
+  },
+  {
+   "t": 19.278,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:20] [SERVER] Connection refused for TCP 127.0.0.66:62374: IP banned (59s left)"
+  },
+  {
+   "t": 19.279,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:20] [ATTACK] < ERROR IP banned (59s left)"
+  },
+  {
+   "t": 19.452,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:20] [AGENT] REPORT cpu= 28.90% ram= 11839.81 MB -> OK"
+  },
+  {
+   "t": 19.981,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:21] [ATTACK] > DROP TABLE agents"
+  },
+  {
+   "t": 19.981,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:21] [SERVER] Connection refused for TCP 127.0.0.66:62375: IP banned (59s left)"
+  },
+  {
+   "t": 19.982,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:21] [ATTACK] < ERROR IP banned (59s left)"
+  },
+  {
+   "t": 20.969,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:22] [AGENT] REPORT cpu= 34.52% ram=  1835.95 MB -> OK"
+  },
+  {
+   "t": 21.685,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:22] [AGENT] REPORT cpu= 47.73% ram=  5551.00 MB -> OK"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER] ========================================================================"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER]  GLOBAL STATISTICS   active agents: 3   avg CPU:  37.05%  avg RAM:   6408.92 MB"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER]  agent1       PC-LAB-1     TCP     28.90   11839.81       6     2s"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER]  agent2       PC-LAB-2     TCP     47.73    5551.00       6     0s"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER]  sensor3      IOT-GW       UDP     34.52    1835.95       5     1s"
+  },
+  {
+   "t": 21.854,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:23] [SERVER] ========================================================================"
+  },
+  {
+   "t": 22.459,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:23] [AGENT] REPORT cpu= 30.60% ram= 11890.40 MB -> OK"
+  },
+  {
+   "t": 22.501,
+   "kind": "caption",
+   "text": "Silent agent: HELLO then nothing, removed after 3 × T = 15 s"
+  },
+  {
+   "t": 22.501,
+   "kind": "line",
+   "pane": "attack",
+   "text": "$ python tools/attack_sim.py silent --source-ip 127.0.0.99 --agent-id quiet-sensor"
+  },
+  {
+   "t": 23.981,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:25] [AGENT] REPORT cpu= 24.52% ram=  1938.58 MB -> OK"
+  },
+  {
+   "t": 24.54,
+   "kind": "status",
+   "pane": "attack",
+   "status": "running"
+  },
+  {
+   "t": 24.654,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:25] [ATTACK] > HELLO quiet-sensor sensor"
+  },
+  {
+   "t": 24.655,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:25] [SERVER] New connection: TCP 127.0.0.99:62377"
+  },
+  {
+   "t": 24.656,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:25] [SERVER] HELLO quiet-sensor @ sensor from TCP 127.0.0.99:62377"
+  },
+  {
+   "t": 24.656,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:25] [ATTACK] < OK"
+  },
+  {
+   "t": 24.656,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:25] [ATTACK]   ... no REPORT sent anymore"
+  },
+  {
+   "t": 24.695,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:25] [AGENT] REPORT cpu= 44.45% ram=  5167.26 MB -> OK"
+  },
+  {
+   "t": 25.479,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:26] [AGENT] REPORT cpu= 29.00% ram= 11888.32 MB -> OK"
+  },
+  {
+   "t": 26.001,
+   "kind": "caption",
+   "text": "Attack simulation: REPORT flood, then rate limiting, then ban"
+  },
+  {
+   "t": 26.001,
+   "kind": "line",
+   "pane": "attack",
+   "text": "$ python tools/attack_sim.py flood --source-ip 127.0.0.77"
+  },
+  {
+   "t": 26.986,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:28] [AGENT] REPORT cpu= 27.56% ram=  1998.44 MB -> OK"
+  },
+  {
+   "t": 27.487,
+   "kind": "status",
+   "pane": "attack",
+   "status": "running"
+  },
+  {
+   "t": 27.574,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] New connection: TCP 127.0.0.77:62378"
+  },
+  {
+   "t": 27.575,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] HELLO bot-1 @ attacker from TCP 127.0.0.77:62378"
+  },
+  {
+   "t": 27.576,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:28] [ATTACK] Connection #1: sending 20 REPORT in a burst..."
+  },
+  {
+   "t": 27.576,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] [ALERT] bot-1 CPU at 99.90% (> 95%), notification sent (simulated)."
+  },
+  {
+   "t": 27.577,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] ERROR for TCP 127.0.0.77:62378 (bot-1): rate limit exceeded [strike 1/3]"
+  },
+  {
+   "t": 27.577,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] Agent removed: bot-1"
+  },
+  {
+   "t": 27.577,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:28] [ATTACK]   4 REPORT accepted, then: ERROR rate limit exceeded"
+  },
+  {
+   "t": 27.577,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:28] [SERVER] Connection TCP 127.0.0.77:62378 closed after error."
+  },
+  {
+   "t": 27.702,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:28] [AGENT] REPORT cpu= 51.59% ram=  5120.23 MB -> OK"
+  },
+  {
+   "t": 27.874,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] ========================================================================"
+  },
+  {
+   "t": 27.874,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  GLOBAL STATISTICS   active agents: 3   avg CPU:  36.05%  avg RAM:   6335.66 MB  (+1 pending)"
+  },
+  {
+   "t": 27.874,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 27.874,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 27.874,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  agent1       PC-LAB-1     TCP     29.00   11888.32       8     2s"
+  },
+  {
+   "t": 27.875,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  agent2       PC-LAB-2     TCP     51.59    5120.23       8     0s"
+  },
+  {
+   "t": 27.875,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  quiet-sensor sensor       TCP         -  (pending)       0     3s"
+  },
+  {
+   "t": 27.875,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER]  sensor3      IOT-GW       UDP     27.56    1998.44       7     1s"
+  },
+  {
+   "t": 27.875,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] ========================================================================"
+  },
+  {
+   "t": 28.18,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] New connection: TCP 127.0.0.77:62379"
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] HELLO bot-2 @ attacker from TCP 127.0.0.77:62379"
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:29] [ATTACK] Connection #2: sending 20 REPORT in a burst..."
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] [ALERT] bot-2 CPU at 99.90% (> 95%), notification sent (simulated)."
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] ERROR for TCP 127.0.0.77:62379 (bot-2): rate limit exceeded [strike 2/3]"
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] Agent removed: bot-2"
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:29] [ATTACK]   4 REPORT accepted, then: ERROR rate limit exceeded"
+  },
+  {
+   "t": 28.181,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] Connection TCP 127.0.0.77:62379 closed after error."
+  },
+  {
+   "t": 28.495,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:29] [AGENT] REPORT cpu= 29.70% ram= 11868.32 MB -> OK"
+  },
+  {
+   "t": 28.784,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] New connection: TCP 127.0.0.77:62380"
+  },
+  {
+   "t": 28.805,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] HELLO bot-3 @ attacker from TCP 127.0.0.77:62380"
+  },
+  {
+   "t": 28.805,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:29] [ATTACK] Connection #3: sending 20 REPORT in a burst..."
+  },
+  {
+   "t": 28.805,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] [ALERT] bot-3 CPU at 99.90% (> 95%), notification sent (simulated)."
+  },
+  {
+   "t": 28.806,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] ERROR for TCP 127.0.0.77:62380 (bot-3): rate limit exceeded [strike 3/3]"
+  },
+  {
+   "t": 28.806,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] [SECURITY] IP 127.0.0.77 banned for 60s."
+  },
+  {
+   "t": 28.806,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:29] [ATTACK]   4 REPORT accepted, then: ERROR rate limit exceeded"
+  },
+  {
+   "t": 28.806,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] Agent removed: bot-3"
+  },
+  {
+   "t": 28.806,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:29] [SERVER] Connection TCP 127.0.0.77:62380 closed after error."
+  },
+  {
+   "t": 29.409,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:30] [SERVER] Connection refused for TCP 127.0.0.77:62381: IP banned (59s left)"
+  },
+  {
+   "t": 29.409,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:30] [ATTACK] Connection #4 refused: ERROR IP banned (59s left)"
+  },
+  {
+   "t": 30.0,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:31] [AGENT] REPORT cpu= 17.41% ram=  1789.17 MB -> OK"
+  },
+  {
+   "t": 30.713,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:31] [AGENT] REPORT cpu= 47.13% ram=  5152.44 MB -> OK"
+  },
+  {
+   "t": 31.502,
+   "kind": "caption",
+   "text": "Identity spoofing: a REPORT on behalf of agent1 is refused"
+  },
+  {
+   "t": 31.502,
+   "kind": "line",
+   "pane": "attack",
+   "text": "$ python tools/attack_sim.py spoof --source-ip 127.0.0.88"
+  },
+  {
+   "t": 31.531,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:32] [AGENT] REPORT cpu= 38.50% ram= 12099.03 MB -> OK"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER] ========================================================================"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  GLOBAL STATISTICS   active agents: 3   avg CPU:  34.35%  avg RAM:   6346.88 MB  (+1 pending)"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  agent1       PC-LAB-1     TCP     38.50   12099.03      10     0s"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  agent2       PC-LAB-2     TCP     47.13    5152.44       9     1s"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  quiet-sensor sensor       TCP         -  (pending)       0     7s"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER]  sensor3      IOT-GW       UDP     17.41    1789.17       8     2s"
+  },
+  {
+   "t": 31.899,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:33] [SERVER] ========================================================================"
+  },
+  {
+   "t": 32.998,
+   "kind": "status",
+   "pane": "attack",
+   "status": "running"
+  },
+  {
+   "t": 33.017,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:34] [AGENT] REPORT cpu= 12.07% ram=  1732.99 MB -> OK"
+  },
+  {
+   "t": 33.112,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:34] [SERVER] New connection: TCP 127.0.0.88:64917"
+  },
+  {
+   "t": 33.112,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:34] [SERVER] HELLO intruder @ attacker from TCP 127.0.0.88:64917"
+  },
+  {
+   "t": 33.112,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:34] [ATTACK] < OK"
+  },
+  {
+   "t": 33.112,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:34] [ATTACK] > REPORT agent1 1795783414 0 0"
+  },
+  {
+   "t": 33.112,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:34] [SERVER] ERROR for TCP 127.0.0.88:64917 (intruder): agent_id 'agent1' does not belong to this session [strike 1/3]"
+  },
+  {
+   "t": 33.113,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:34] [ATTACK] < ERROR agent_id 'agent1' does not belong to this session"
+  },
+  {
+   "t": 33.113,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:34] [SERVER] Agent removed: intruder"
+  },
+  {
+   "t": 33.113,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:34] [SERVER] Connection TCP 127.0.0.88:64917 closed after error."
+  },
+  {
+   "t": 33.717,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[13:43:34] [AGENT] REPORT cpu= 48.51% ram=  5158.78 MB -> OK"
+  },
+  {
+   "t": 34.543,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:35] [AGENT] REPORT cpu= 36.00% ram= 12087.02 MB -> OK"
+  },
+  {
+   "t": 35.001,
+   "kind": "caption",
+   "text": "Abrupt stop of an agent (process killed): the server removes it at once"
+  },
+  {
+   "t": 35.001,
+   "kind": "line",
+   "pane": "agent2",
+   "text": "[process killed abruptly, no BYE sent]"
+  },
+  {
+   "t": 35.001,
+   "kind": "status",
+   "pane": "agent2",
+   "status": "killed"
+  },
+  {
+   "t": 35.003,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:36] [SERVER] Agent removed: agent2"
+  },
+  {
+   "t": 35.003,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:36] [SERVER] Connection TCP 127.0.0.12:62364 reset (client crashed or was killed)."
+  },
+  {
+   "t": 36.036,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:37] [AGENT] REPORT cpu= 13.91% ram=  1727.48 MB -> OK"
+  },
+  {
+   "t": 37.557,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:38] [AGENT] REPORT cpu= 31.00% ram= 12032.71 MB -> OK"
+  },
+  {
+   "t": 37.915,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER] ========================================================================"
+  },
+  {
+   "t": 37.915,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER]  GLOBAL STATISTICS   active agents: 2   avg CPU:  22.45%  avg RAM:   6880.09 MB  (+1 pending)"
+  },
+  {
+   "t": 37.915,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 37.916,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 37.916,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER]  agent1       PC-LAB-1     TCP     31.00   12032.71      12     0s"
+  },
+  {
+   "t": 37.916,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER]  quiet-sensor sensor       TCP         -  (pending)       0    13s"
+  },
+  {
+   "t": 37.916,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER]  sensor3      IOT-GW       UDP     13.91    1727.48      10     2s"
+  },
+  {
+   "t": 37.916,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:39] [SERVER] ========================================================================"
+  },
+  {
+   "t": 39.001,
+   "kind": "caption",
+   "text": "sensor3 stops after 11 reports: clean UDP disconnection with BYE"
+  },
+  {
+   "t": 39.045,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:40] [AGENT] REPORT cpu= 17.03% ram=  1650.41 MB -> OK"
+  },
+  {
+   "t": 39.045,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:40] [SERVER] BYE sensor3: clean disconnection."
+  },
+  {
+   "t": 39.045,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:40] [SERVER] Agent removed: sensor3"
+  },
+  {
+   "t": 39.045,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:40] [SERVER] Session UDP 127.0.0.13:65466 ended (BYE)."
+  },
+  {
+   "t": 39.046,
+   "kind": "line",
+   "pane": "agent3",
+   "text": "[13:43:40] [AGENT] BYE -> OK. Agent stopped cleanly."
+  },
+  {
+   "t": 39.07,
+   "kind": "status",
+   "pane": "agent3",
+   "status": "exited"
+  },
+  {
+   "t": 39.666,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:40] [SERVER] Agent removed: quiet-sensor"
+  },
+  {
+   "t": 39.666,
+   "kind": "line",
+   "pane": "attack",
+   "text": "[13:43:40] [ATTACK]   connection closed by the server after 15s of inactivity"
+  },
+  {
+   "t": 39.666,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:40] [SERVER] Connection TCP 127.0.0.99:62377 silent for 15s."
+  },
+  {
+   "t": 40.579,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:41] [AGENT] REPORT cpu= 34.40% ram= 12115.88 MB -> OK"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER] ========================================================================"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER]  GLOBAL STATISTICS   active agents: 1   avg CPU:  34.40%  avg RAM:  12115.88 MB"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER]  agent1       PC-LAB-1     TCP     34.40   12115.88      13     1s"
+  },
+  {
+   "t": 41.944,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:43] [SERVER] ========================================================================"
+  },
+  {
+   "t": 43.001,
+   "kind": "caption",
+   "text": "The server never stopped: only agent1 is still active"
+  },
+  {
+   "t": 43.583,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:44] [AGENT] REPORT cpu= 34.80% ram= 11950.58 MB -> OK"
+  },
+  {
+   "t": 46.588,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:47] [AGENT] REPORT cpu= 29.60% ram= 11934.73 MB -> OK"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER] ========================================================================"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER]  GLOBAL STATISTICS   active agents: 1   avg CPU:  29.60%  avg RAM:  11934.73 MB"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER]  agent1       PC-LAB-1     TCP     29.60   11934.73      15     1s"
+  },
+  {
+   "t": 47.97,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:49] [SERVER] ========================================================================"
+  },
+  {
+   "t": 49.501,
+   "kind": "caption",
+   "text": "CSV export of the statistics (one global row + one row per agent)"
+  },
+  {
+   "t": 49.501,
+   "kind": "line",
+   "pane": "attack",
+   "text": "$ python -c \"L=open('stats.csv').read().splitlines(); print(*L[:1]+L[-4:], sep='\\n')\""
+  },
+  {
+   "t": 49.598,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:50] [AGENT] REPORT cpu= 31.00% ram= 11992.52 MB -> OK"
+  },
+  {
+   "t": 51.596,
+   "kind": "status",
+   "pane": "attack",
+   "status": "running"
+  },
+  {
+   "t": 51.632,
+   "kind": "line",
+   "pane": "attack",
+   "text": "datetime,scope,agent_id,hostname,transport,cpu_pct,ram_mb,active_agents"
+  },
+  {
+   "t": 51.632,
+   "kind": "line",
+   "pane": "attack",
+   "text": "2026-11-27T13:43:43,global,,,,34.40,12115.88,1"
+  },
+  {
+   "t": 51.632,
+   "kind": "line",
+   "pane": "attack",
+   "text": "2026-11-27T13:43:43,agent,agent1,PC-LAB-1,TCP,34.40,12115.88,"
+  },
+  {
+   "t": 51.632,
+   "kind": "line",
+   "pane": "attack",
+   "text": "2026-11-27T13:43:49,global,,,,29.60,11934.73,1"
+  },
+  {
+   "t": 51.632,
+   "kind": "line",
+   "pane": "attack",
+   "text": "2026-11-27T13:43:49,agent,agent1,PC-LAB-1,TCP,29.60,11934.73,"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER] ========================================================================"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER]  GLOBAL STATISTICS   active agents: 1   avg CPU:  31.00%  avg RAM:  11992.52 MB"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER] ------------------------------------------------------------------------"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER]  AGENT        HOST         PROTO   CPU %     RAM MB REPORTS   SEEN"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER]  agent1       PC-LAB-1     TCP     31.00   11992.52      16     2s"
+  },
+  {
+   "t": 51.988,
+   "kind": "line",
+   "pane": "server",
+   "text": "[13:43:53] [SERVER] ========================================================================"
+  },
+  {
+   "t": 52.606,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:53] [AGENT] REPORT cpu= 30.10% ram= 12117.56 MB -> OK"
+  },
+  {
+   "t": 55.617,
+   "kind": "line",
+   "pane": "agent1",
+   "text": "[13:43:56] [AGENT] REPORT cpu= 30.00% ram= 12084.12 MB -> OK"
+  }
+ ]
+}

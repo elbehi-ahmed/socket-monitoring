@@ -24,3 +24,16 @@ Thumbs.db
 # Environment files
 .env
 .env.*
+
+# Tests / tools
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated at run time
+stats.csv
+*.log
+
+# Temporary Office documents
+~$*.docx

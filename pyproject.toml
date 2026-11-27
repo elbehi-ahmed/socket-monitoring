@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "network-monitoring-sockets"
+version = "2.0.0"
+description = "Client–server network monitoring over TCP/UDP sockets (Python standard library only)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Ahmed ElBehi" },
+    { name = "Marwan Meskine" },
+    { name = "Rayen Bchir" },
+]
+keywords = ["monitoring", "sockets", "tcp", "udp", "client-server", "threading"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = []  # standard library only (a requirement of the assignment)
+
+[project.optional-dependencies]
+psutil = ["psutil>=5.9"]
+dev = ["pytest>=7", "ruff>=0.5", "pillow>=10.1", "imageio-ffmpeg>=0.4"]
+
+[project.scripts]
+monitoring-server = "server:main"
+monitoring-agent = "client:main"
+
+[project.urls]
+Repository = "https://github.com/elbehi-ahmed/Monitoring-R-seau-Client-Serveur-avec-Sockets"
+
+[tool.setuptools]
+py-modules = ["server", "client"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["UP006", "UP007", "UP035", "UP045", "SIM105", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+# The embedded dashboard (HTML/CSS/JS string) has long lines; Python code is
+# still kept under 120 columns by `ruff format`.
+"server.py" = ["E501"]

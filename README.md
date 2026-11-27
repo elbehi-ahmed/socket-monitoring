@@ -347,8 +347,6 @@ Each program is a single self-contained file, so a machine to monitor only needs
 
 ## Documents
 
-The submitted reports are in French and are kept as they were handed in:
-
 - [Mini-project specification](docs/Miniprojet.docx)
 - [Report](docs/rapport.docx)
 - [Test report](docs/rapport_tests.docx)
